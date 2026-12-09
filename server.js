@@ -22,12 +22,19 @@ const NOTIF_EVERY_TICKS = 2;          // notifications every ~4 s
 const NOTIF_FULL_EVERY_MS = 60000;    // full refresh to catch DB resets/deletions
 const PLAYER_RESYNC_MS = 10000;       // resend elapsed time even if metadata is unchanged
 const INDEX_FILE = path.join(__dirname, 'index.html');
+const LCD_FILE = path.join(__dirname, 'lcd.html');
 
 let indexHtml = '';
 try {
   indexHtml = fs.readFileSync(INDEX_FILE, 'utf8');
 } catch (err) {
   console.error('[deskdeck] No se pudo leer index.html:', err.message);
+}
+let lcdHtml = '';
+try {
+  lcdHtml = fs.readFileSync(LCD_FILE, 'utf8');
+} catch (err) {
+  console.error('[deskdeck] No se pudo leer lcd.html:', err.message);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1254,8 +1261,26 @@ const server = http.createServer((req, res) => {
   const pathname = String(req.url || '/').split('?')[0];
 
   if (req.method === 'GET' || req.method === 'HEAD') {
+    if (pathname === '/lcd.html') {
+      if (!lcdHtml) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end('lcd.html no encontrado junto a server.js');
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Length': Buffer.byteLength(lcdHtml)
+      });
+      res.end(req.method === 'HEAD' ? undefined : lcdHtml);
+      return;
+    }
     if (pathname === '/' || pathname === '/index.html') {
-      if (!indexHtml) {
+      const preferredTheme = String(req.headers.cookie || '').split(';').map((part) => part.trim()).find((part) => part.indexOf('dd_theme=') === 0);
+      const useLcd = preferredTheme && decodeURIComponent(preferredTheme.slice('dd_theme='.length)) === 'lcd';
+      const homeHtml = useLcd && lcdHtml ? lcdHtml : indexHtml;
+      if (!homeHtml) {
         res.writeHead(500, {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-store'
@@ -1268,9 +1293,9 @@ const server = http.createServer((req, res) => {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-store, no-cache, must-revalidate',
         'X-Content-Type-Options': 'nosniff',
-        'Content-Length': Buffer.byteLength(indexHtml)
+        'Content-Length': Buffer.byteLength(homeHtml)
       });
-      res.end(req.method === 'HEAD' ? undefined : indexHtml);
+      res.end(req.method === 'HEAD' ? undefined : homeHtml);
       return;
     }
 

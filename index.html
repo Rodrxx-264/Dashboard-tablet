@@ -406,7 +406,7 @@ body.light{--bg:#f2f3f5;--card:#fff;--border:#e2e4e9;--text:#18202a;--muted:#667
 </div>
 <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-label="Ajustes">
   <div class="modal"><div class="modal-head"><h2>Ajustes</h2><button class="modal-close" type="button" data-close-modal="settingsModal">×</button></div>
-    <div class="settings-row"><div><div class="settings-label">Tema</div><div class="settings-desc">Elige la apariencia del panel</div></div><div class="segmented"><button type="button" data-theme="dark">Oscuro</button><button type="button" data-theme="light">Claro</button></div></div>
+    <div class="settings-row"><div><div class="settings-label">Apariencia</div><div class="settings-desc">Selecciona el estilo visual del panel</div></div><div class="segmented"><button type="button" data-theme="dark">Oscuro</button><button type="button" data-theme="light">Claro</button><button type="button" data-theme="lcd">LCD</button></div></div>
     <div class="settings-row"><div><div class="settings-label">Segundos</div><div class="settings-desc">Mostrar segundos junto a la hora</div></div><button class="mini" type="button" id="btnSeconds">Activados</button></div>
     <div class="settings-row"><div><div class="settings-label">Pantalla activa</div><div class="settings-desc">Evita que la tablet se suspenda</div></div><button class="mini" type="button" id="btnWake">WakeLock</button></div>
     <div class="settings-row"><div><div class="settings-label">Sincronización</div><div class="settings-desc">Solicita datos nuevos al Mac</div></div><button class="mini" type="button" id="btnRefresh">↻ Actualizar</button></div>
@@ -569,7 +569,13 @@ body.light{--bg:#f2f3f5;--card:#fff;--border:#e2e4e9;--text:#18202a;--muted:#667
   $('btnRefresh').addEventListener('click', function () { send({ type: 'refresh' }); showToast('Datos actualizados'); });
   $('playerCard').addEventListener('click', function (event) { if (event.target.closest && event.target.closest('button')) return; toggleClass(this, 'expanded', !(this.getAttribute('class') || '').split(/\s+/).includes('expanded')); });
   var themeButtons = document.querySelectorAll('[data-theme]');
-  for (var tbi = 0; tbi < themeButtons.length; tbi++) themeButtons[tbi].addEventListener('click', function () { settings.theme = this.getAttribute('data-theme'); storeSet('dd_theme', settings.theme); applyTheme(); });
+  for (var tbi = 0; tbi < themeButtons.length; tbi++) themeButtons[tbi].addEventListener('click', function () {
+    settings.theme = this.getAttribute('data-theme');
+    storeSet('dd_theme', settings.theme);
+    if (settings.theme === 'lcd') { document.cookie = 'dd_theme=lcd; path=/; max-age=31536000'; location.href = '/'; return; }
+    document.cookie = 'dd_theme=' + encodeURIComponent(settings.theme) + '; path=/; max-age=31536000';
+    applyTheme();
+  });
   var closeButtons = document.querySelectorAll('[data-close-modal]');
   for (var cbi = 0; cbi < closeButtons.length; cbi++) closeButtons[cbi].addEventListener('click', function () { closeModal(this.getAttribute('data-close-modal')); });
   var modalBackdrops = document.querySelectorAll('.modal-backdrop');
