@@ -130,6 +130,35 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
 .player-more{display:none;margin-top:12px;gap:8px}.player-card.expanded .player-more{display:flex}.player-more button{background:transparent;color:#c7c7cc;border:1px solid rgba(255,255,255,.18);border-radius:50%;width:30px;height:30px}.player-more button.primary{background:#30d158;color:#000;border-color:#30d158}
 #wakeVideo{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0}
 
+/* Bento landscape: capa visual principal */
+:root{--bg:#000;--card:#0d0d10;--border:#1c1c22;--text:#f5f5f7;--muted:#8e8e93;--accent:#30d158}
+body{background:var(--bg);color:var(--text)}
+.page-home .main{display:grid;grid-template-columns:1.05fr 1.35fr 1.05fr;grid-template-rows:minmax(0,1fr);gap:16px;position:relative}
+.page-home .left{display:contents}
+.page-home .card{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.018) inset}
+.page-home .clock-card{grid-column:2;grid-row:1;position:relative;inset:auto;padding:28px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:0}
+.page-home .clock-card:after{left:25%;right:25%;bottom:25px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+.page-home .clock-top{display:flex;flex-direction:column;align-items:center}
+.page-home .clock{font-size:clamp(4.2rem,8.5vw,6.8rem);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.page-home .clock.with-seconds{font-size:clamp(3.7rem,7.3vw,5.8rem)}
+.page-home .clock .sec{font-size:45%;vertical-align:baseline;letter-spacing:-.02em;color:var(--muted);margin-left:.08em}
+.page-home .clock .ampm{font-size:22%;vertical-align:baseline;color:var(--muted);margin-left:.15em}
+.page-home .clock-controls{margin-top:18px}.page-home .pill{background:rgba(255,255,255,.06);border-color:var(--border)}
+.page-home .date{font-size:clamp(14px,2vw,19px);margin-top:18px;color:var(--muted)}
+.page-home .notif-card{grid-column:1;grid-row:1;position:relative;inset:auto;z-index:2;padding:20px 18px;min-height:0;cursor:default}
+.page-home .notif-card.expanded{max-height:none;padding:20px 18px}
+.page-home .notif-card:not(.expanded) .notif-list{overflow:hidden}.page-home .notif-card:not(.expanded) .notif-item{display:none}.page-home .notif-card:not(.expanded) .notif-item:first-child{display:flex}
+.page-home .notif-head h2{font-size:20px}.page-home .notif-list{margin-top:14px}.page-home .notif-item{padding:12px 0;border-bottom:1px solid var(--border)}
+.page-home .notif-icon{width:36px;height:36px;border-radius:11px;margin-right:11px}.page-home .notif-title{font-size:13px}.page-home .notif-body{font-size:11px}
+.page-home .player-card{grid-column:3;grid-row:1;position:relative;inset:auto;z-index:2;width:auto;height:auto;padding:20px;display:flex;flex-direction:column;align-items:stretch;justify-self:stretch;border-radius:22px}
+.page-home .player-card.expanded{width:auto;height:auto;padding:20px;background:var(--card);border-radius:22px}
+.page-home .player-card .art{width:clamp(110px,13vw,150px);height:clamp(110px,13vw,150px);margin:0 auto 16px;border-radius:16px}
+.page-home .player-card .player-body{padding:0;max-width:none}.page-home .player-card .kicker{display:block}.page-home .player-card .track-title{font-size:clamp(17px,2vw,25px);white-space:normal;line-height:1.15;margin-bottom:5px}.page-home .player-card .track-artist{display:block;color:#c7c7cc;font-size:14px}.page-home .player-card .track-album{display:block}.page-home .player-card .progress-wrap{margin-top:16px}.page-home .player-card .progress{height:6px}.page-home .player-card .player-more{display:flex;justify-content:center}.page-home .player-card:not(.expanded) .player-more{display:none}.page-home .player-more button{font-size:0}.page-home .player-more button:after{font-size:18px}.page-home .player-more button[data-cmd="previous"]:after{content:"⏮"}.page-home .player-more button[data-cmd="playpause"]:after{content:"▶"}.page-home .player-more button[data-cmd="next"]:after{content:"⏭"}
+.page-home .footer{margin-top:12px}.page-home .util{gap:6px}.page-home .util button{min-height:34px;padding:8px 12px}
+body.light{--bg:#f2f3f5;--card:#fff;--border:#e2e4e9;--text:#18202a;--muted:#66717d;background:var(--bg)}body.light .page-home .card{background:var(--card);border-color:var(--border);box-shadow:0 5px 20px rgba(23,31,42,.05)}body.light .page-home .clock-card:after{background:linear-gradient(90deg,transparent,#e2e4e9,transparent)}
+@media (max-width:900px){.page-home .main{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}.page-home .clock-card{grid-column:1/-1;grid-row:2}.page-home .notif-card{grid-column:1;grid-row:1}.page-home .player-card{grid-column:2;grid-row:1}.page-home .player-card .art{width:86px;height:86px;margin:0 0 8px}}
+@media (max-width:620px){.page-home .main{display:flex;flex-direction:column}.page-home .clock-card{order:1;min-height:230px}.page-home .notif-card{order:2}.page-home .player-card{order:3}}
+
 /* Página deslizable */
 .pages{position:relative;-webkit-box-flex:1;-webkit-flex:1;flex:1;min-height:0;overflow:hidden}
 .track{position:absolute;left:0;top:0;height:100%;width:200%;display:-webkit-box;display:-webkit-flex;display:flex;transition:transform .34s cubic-bezier(.22,.61,.36,1);will-change:transform}
@@ -230,7 +259,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
         </div>
         <div class="player-body">
           <div class="track-title" id="trackTitle">Sin reproducción</div>
-          <span class="hidden" id="playerSource"></span><span class="hidden" id="trackArtist"></span><span class="hidden" id="trackAlbum"></span>
+          <div class="kicker" id="playerSource">Now Playing</div><span id="trackArtist"></span><span id="trackAlbum"></span>
           <div class="progress-wrap">
             <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
             <div class="times"><span id="timeElapsed">0:00</span><span id="timeDuration">0:00</span></div>
@@ -361,11 +390,9 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   <div class="footer">
     <div class="status offline" id="status"><span class="dot"></span><span id="statusText">Reconectando…</span></div>
     <div class="util">
-      <button type="button" id="btnRefresh">↻ Actualizar</button>
       <button type="button" id="btnFullscreen">Pantalla completa</button>
       <button type="button" id="btnSettings" aria-label="Abrir ajustes">⚙ Ajustes</button>
       <label class="brightness">Brillo<input type="range" id="brightness" min="0" max="80" value="0" step="1"></label>
-      <button type="button" id="btnWake">WakeLock</button>
       <span class="wake-state" id="wakeState">—</span>
       <span class="hint" id="hint"></span>
     </div>
@@ -381,6 +408,8 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   <div class="modal"><div class="modal-head"><h2>Ajustes</h2><button class="modal-close" type="button" data-close-modal="settingsModal">×</button></div>
     <div class="settings-row"><div><div class="settings-label">Tema</div><div class="settings-desc">Elige la apariencia del panel</div></div><div class="segmented"><button type="button" data-theme="dark">Oscuro</button><button type="button" data-theme="light">Claro</button></div></div>
     <div class="settings-row"><div><div class="settings-label">Segundos</div><div class="settings-desc">Mostrar segundos junto a la hora</div></div><button class="mini" type="button" id="btnSeconds">Activados</button></div>
+    <div class="settings-row"><div><div class="settings-label">Pantalla activa</div><div class="settings-desc">Evita que la tablet se suspenda</div></div><button class="mini" type="button" id="btnWake">WakeLock</button></div>
+    <div class="settings-row"><div><div class="settings-label">Sincronización</div><div class="settings-desc">Solicita datos nuevos al Mac</div></div><button class="mini" type="button" id="btnRefresh">↻ Actualizar</button></div>
   </div>
 </div>
 
