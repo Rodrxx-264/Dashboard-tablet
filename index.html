@@ -117,7 +117,8 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
 .page-home .clock{font-size:clamp(120px,30vh,270px);font-weight:650;letter-spacing:-.07em}
 .page-home .clock.with-seconds{font-size:clamp(100px,25vh,225px)}
 .page-home .date{font-size:clamp(16px,2.6vh,23px);margin-top:18px}
-.page-home .player-card{background:transparent;padding:10px 0 0 24px;align-items:flex-start}
+.page-home .player-card{background:transparent;padding:10px 0 0 24px;align-items:flex-start;justify-self:end;width:330px;height:138px;transition:width .25s ease,height .25s ease,background .25s ease}
+.page-home .player-card.expanded{width:470px;height:218px;background:rgba(127,127,127,.08);padding:16px;border-radius:18px}
 .page-home .player-card .art{width:116px;height:116px;border-radius:12px;margin-right:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .page-home .player-card .player-body{padding-top:8px;max-width:260px}
 .page-home .player-card .kicker{display:none}.page-home .player-card .track-artist,.page-home .player-card .track-album,.page-home .player-card .controls{display:none}
@@ -126,6 +127,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
 .page-home .notif-card{background:transparent;padding:10px 24px 0 0}.page-home .notif-head h2{font-size:16px}.page-home .notif-head .kicker{margin-bottom:3px}.page-home .notif-actions{display:none}
 .page-home .notif-item{padding:8px 0;border-bottom:0}.page-home .notif-card.expanded{padding:10px 14px}.page-home .notif-card.expanded .notif-list{max-height:calc(100% - 50px)}
 .page-home .notif-icon{width:26px;height:26px;margin-right:8px}.page-home .notif-title{font-size:12px}.page-home .notif-sub,.page-home .notif-body{font-size:10px}
+.player-more{display:none;margin-top:12px;gap:8px}.player-card.expanded .player-more{display:flex}.player-more button{background:transparent;color:#c7c7cc;border:1px solid rgba(255,255,255,.18);border-radius:50%;width:30px;height:30px}.player-more button.primary{background:#30d158;color:#000;border-color:#30d158}
 #wakeVideo{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:0}
 
 /* Página deslizable */
@@ -215,7 +217,6 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
           </div>
           <div class="clock-controls">
             <button class="pill" id="btn12h" type="button" aria-label="Cambiar formato de hora">24H</button>
-            <button class="pill" id="btnSeconds" type="button" aria-label="Mostrar u ocultar segundos">SS</button>
           </div>
         </div>
         <div class="date" id="date">Cargando fecha… <span style="font-size:11px;color:#636366">· toca para abrir calendario</span></div>
@@ -233,6 +234,9 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
           <div class="progress-wrap">
             <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
             <div class="times"><span id="timeElapsed">0:00</span><span id="timeDuration">0:00</span></div>
+          </div>
+          <div class="player-more" aria-label="Controles del reproductor">
+            <button type="button" data-cmd="previous" aria-label="Anterior">‹</button><button type="button" class="primary" data-cmd="playpause" aria-label="Reproducir o pausar">▶</button><button type="button" data-cmd="next" aria-label="Siguiente">›</button>
           </div>
         </div>
       </section>
@@ -376,6 +380,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
 <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-label="Ajustes">
   <div class="modal"><div class="modal-head"><h2>Ajustes</h2><button class="modal-close" type="button" data-close-modal="settingsModal">×</button></div>
     <div class="settings-row"><div><div class="settings-label">Tema</div><div class="settings-desc">Elige la apariencia del panel</div></div><div class="segmented"><button type="button" data-theme="dark">Oscuro</button><button type="button" data-theme="light">Claro</button></div></div>
+    <div class="settings-row"><div><div class="settings-label">Segundos</div><div class="settings-desc">Mostrar segundos junto a la hora</div></div><button class="mini" type="button" id="btnSeconds">Activados</button></div>
   </div>
 </div>
 
@@ -492,6 +497,8 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
     toggleClass(btn12h, 'on', settings.use12h);
     toggleClass(btnSeconds, 'on', settings.showSeconds);
     btn12h.textContent = settings.use12h ? '12H' : '24H';
+    btnSeconds.textContent = settings.showSeconds ? 'Activados' : 'Desactivados';
+    toggleClass(btnSeconds, 'on', settings.showSeconds);
     hintEl.textContent = (settings.use12h ? '12H' : '24H') + (settings.showSeconds ? ' · SS' : '');
   }
 
@@ -531,6 +538,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   $('calNext').addEventListener('click', function () { calendarCursor.setMonth(calendarCursor.getMonth() + 1); renderCalendar(); });
   $('btnSettings').addEventListener('click', function () { applyTheme(); toggleClass(settingsModal, 'hidden', false); });
   $('btnRefresh').addEventListener('click', function () { send({ type: 'refresh' }); showToast('Datos actualizados'); });
+  $('playerCard').addEventListener('click', function (event) { if (event.target.closest && event.target.closest('button')) return; toggleClass(this, 'expanded', !(this.getAttribute('class') || '').split(/\s+/).includes('expanded')); });
   var themeButtons = document.querySelectorAll('[data-theme]');
   for (var tbi = 0; tbi < themeButtons.length; tbi++) themeButtons[tbi].addEventListener('click', function () { settings.theme = this.getAttribute('data-theme'); storeSet('dd_theme', settings.theme); applyTheme(); });
   var closeButtons = document.querySelectorAll('[data-close-modal]');
@@ -723,9 +731,10 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
         artImg.removeAttribute('src');
         toggleClass(artImg, 'hidden', true);
       }
-    } else if (full && player.artwork && artImg.getAttribute('src') !== player.artwork) {
+    } else if (player.artwork && artImg.getAttribute('src') !== player.artwork) {
+      artImg.onload = function () { toggleClass(artImg, 'hidden', false); };
+      artImg.onerror = function () { toggleClass(artImg, 'hidden', true); };
       artImg.src = player.artwork;
-      toggleClass(artImg, 'hidden', false);
     }
 
     toggleClass(eqEl, 'paused', currentState !== 'playing');
@@ -810,7 +819,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
     if (key.indexOf('messages') >= 0 || key.indexOf('imessage') >= 0) return '◌';
     if (key.indexOf('calendar') >= 0) return '▣';
     if (key.indexOf('safari') >= 0 || key.indexOf('chrome') >= 0) return '◉';
-    return String(item.app || '?').charAt(0).toUpperCase();
+    return '●';
   }
 
   function relativeTime(value) {
