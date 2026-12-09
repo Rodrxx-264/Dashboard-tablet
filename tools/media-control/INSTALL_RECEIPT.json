@@ -1,0 +1,38 @@
+{
+  "homebrew_version": "7.0.20",
+  "used_options": [],
+  "unused_options": [],
+  "built_as_bottle": false,
+  "poured_from_bottle": false,
+  "loaded_from_api": false,
+  "loaded_from_internal_api": false,
+  "installed_on_request": true,
+  "changed_files": null,
+  "time": 1796784499,
+  "source_modified_time": 1795774662,
+  "compiler": "clang",
+  "aliases": [],
+  "runtime_dependencies": [],
+  "source": {
+    "tap": "homebrew/core",
+    "tap_git_head": null,
+    "spec": "stable",
+    "path": "/Users/rimeri/Library/Caches/Homebrew/api-source/Homebrew/homebrew-core/e78aa1106366b88e75207b892ba45885045fd14b/Formula/m/media-control.rb",
+    "scm_revision": "b80ad0489268cdd9cc47b00410e133e5efcec49b",
+    "versions": {
+      "stable": "0.9.1",
+      "head": "HEAD",
+      "version_scheme": 0,
+      "compatibility_version": null
+    }
+  },
+  "arch": "x86_64",
+  "built_on": {
+    "os": "Macintosh",
+    "os_version": "macOS 15.8",
+    "cpu_family": "kabylake",
+    "xcode": "26.0",
+    "clt": "16.4.0.0.1.1747106510",
+    "preferred_perl": "5.34"
+  }
+}

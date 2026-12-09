@@ -1,0 +1,23 @@
+{
+  "name": "deskdeck-bridge",
+  "version": "1.0.0",
+  "description": "DeskDeck: panel StandBy para tablet Android conectada por USB a macOS",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "macos",
+    "android",
+    "standby",
+    "adb",
+    "websocket"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

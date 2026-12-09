@@ -1,0 +1,30 @@
+[package]
+name = "deskdeck"
+version = "1.0.0"
+edition = "2021"
+description = "DeskDeck: puente ligero entre macOS y una tablet Android por USB"
+
+[dependencies]
+tokio = { version = "1", features = [
+  "rt",
+  "net",
+  "io-util",
+  "macros",
+  "process",
+  "sync",
+  "time",
+  "signal",
+] }
+tokio-tungstenite = "=0.24.0"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde_json = "1"
+base64 = "0.22"
+sha1 = "0.10"
+libc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
