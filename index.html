@@ -19,12 +19,12 @@ button{cursor:pointer;border:0;outline:0}
 .flash{position:fixed;left:0;top:0;right:0;bottom:0;background:#30d158;opacity:0;pointer-events:none;z-index:80;transition:opacity .5s ease}
 .flash.on{opacity:.10;transition:opacity .06s linear}
 .app{position:relative;height:100%;padding:14px 16px 10px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;transition:transform 1.2s ease}
-.main{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:flex;min-height:0}
-.left{-webkit-box-flex:1.08;-webkit-flex:1.08;flex:1.08;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;min-width:0;margin-right:14px}
+.main{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(170px,28%) minmax(0,1fr);gap:12px;min-height:0;position:relative}
+.left{display:contents}
 .card{background:#050505;border:1px solid #161616;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.018) inset}
-.clock-card{-webkit-flex:0 0 auto;flex:0 0 auto;padding:12px 22px 12px;margin-bottom:14px;position:relative;overflow:hidden}
+.clock-card{grid-column:1/-1;grid-row:1/-1;padding:12px 22px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
 .clock-card:after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
-.clock-top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:end;-webkit-align-items:flex-end;align-items:flex-end;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.clock-top{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .clock{font-size:126px;font-size:clamp(68px,22vh,146px);line-height:.92;font-weight:600;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.045em;white-space:nowrap;color:#fff}
 .clock .sec{font-size:.40em;font-weight:500;letter-spacing:-.02em;color:#8e8e93;margin-left:.10em}
 .clock .ampm{font-size:.20em;font-weight:600;letter-spacing:.04em;color:#8e8e93;margin-left:.16em;vertical-align:.62em}
@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;outline:0}
 .pill{background:#111;color:#8e8e93;border:1px solid #242424;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;letter-spacing:.06em;margin-left:6px;min-width:42px}
 .pill.on{background:#1d2b20;border-color:#2d5c38;color:#30d158}
 .date{margin-top:4px;font-size:16px;font-size:clamp(13px,2.2vh,19px);font-weight:500;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-card{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:16px;min-height:0;position:relative;overflow:hidden}
+.player-card{grid-column:2;grid-row:1;z-index:2;display:flex;align-items:center;padding:14px;min-height:0;position:relative;overflow:hidden}
 .art{-webkit-flex:0 0 auto;flex:0 0 auto;width:150px;height:150px;width:clamp(112px,27vh,172px);height:clamp(112px,27vh,172px);border-radius:16px;overflow:hidden;position:relative;background:#111;margin-right:18px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .art img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
 .art-fallback{position:absolute;left:0;top:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.35));font-size:46px;font-size:clamp(38px,9vh,64px);font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 2px 18px rgba(0,0,0,.4)}
@@ -63,7 +63,8 @@ button{cursor:pointer;border:0;outline:0}
 .ctl.small svg{width:20px;height:20px}
 .ctl:active{transform:scale(.94);background:#1c1c1e}
 .ctl.primary:active{background:#28b94e}
-.notif-card{-webkit-box-flex:.92;-webkit-flex:.92;flex:.92;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;min-width:0;min-height:0;padding:16px 14px 8px 16px;position:relative}
+.notif-card{grid-column:1;grid-row:1;z-index:2;display:flex;flex-direction:column;min-width:0;min-height:0;padding:14px 12px 8px 14px;position:relative;cursor:pointer}
+.notif-card:not(.expanded) .notif-list{overflow:hidden}.notif-card:not(.expanded) .notif-item{display:none}.notif-card:not(.expanded) .notif-item:first-child{display:flex}.notif-card.expanded{grid-row:1/-1;max-height:100%;cursor:default}.notif-card.expanded .notif-list{overflow-y:auto}
 .notif-head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding-right:2px}
 .notif-head h2{font-size:19px;font-size:clamp(16px,2.7vh,22px);line-height:1.1;margin:2px 0 0;font-weight:650;letter-spacing:-.01em}
 .notif-actions{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
@@ -175,7 +176,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
 .proc-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5e5ea}
 .proc-cpu{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;color:#30d158}
 .proc-mem{text-align:right;font-variant-numeric:tabular-nums;color:#8e8e93}
-@media (max-width:820px){.app{padding:10px 12px 8px}.left{margin-right:10px}.clock-card{padding:10px 16px}.player-card{padding:12px}.art{width:96px;height:96px;margin-right:13px}.ctl{width:46px;height:46px}.ctl.primary{width:56px;height:56px}.util button{padding:5px 8px}.brightness input{width:58px}.hint{display:none}}
+@media (max-width:820px){.app{padding:10px 12px 8px}.main{display:flex;flex-direction:column;gap:10px}.left{display:flex;flex-direction:column;min-width:0;margin-right:0}.clock-card{padding:10px 16px;min-height:150px}.player-card{padding:12px;order:2}.notif-card{order:3;min-height:180px}.notif-card.expanded{max-height:none}.art{width:96px;height:96px;margin-right:13px}.ctl{width:46px;height:46px}.ctl.primary{width:56px;height:56px}.util button{padding:5px 8px}.brightness input{width:58px}.hint{display:none}}
 @media (max-height:520px){.clock{font-size:74px;font-size:clamp(48px,20vh,86px)}.clock.with-seconds{font-size:64px;font-size:clamp(42px,17vh,74px)}.clock-card{padding:8px 16px;margin-bottom:9px}.date{font-size:12px}.player-card{padding:10px}.art{width:84px;height:84px}.controls{margin-top:8px}.track-title{font-size:17px}.footer{margin-top:6px;min-height:28px}.sys-big{font-size:24px}.sys-host{font-size:18px}.sys-card{padding:9px 11px}.cores{gap:2px 7px}.proc-row{line-height:1.55}}
 @media (max-width:900px){.sys{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1fr)}.sys-cpu{grid-column:1;grid-row:2}.sys-mem{grid-column:2;grid-row:2}.sys-net{grid-column:1;grid-row:3}.sys-disk{grid-column:2;grid-row:3}.sys-procs{grid-column:1/span 2;grid-row:4}.sys-host{max-width:62vw}}
 @media (max-width:620px){.sys{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;overflow-y:auto;gap:8px}.sys-head{-webkit-box-flex:0;-webkit-flex:0 0 auto;flex:0 0 auto}.sys-card{-webkit-box-flex:0;-webkit-flex:0 0 auto;flex:0 0 auto;min-height:140px}.sys-procs{min-height:280px}.sys-host{max-width:72vw}.proc-list{overflow:visible}}
@@ -365,7 +366,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   <div class="footer">
     <div class="status offline" id="status"><span class="dot"></span><span id="statusText">Reconectando…</span></div>
     <div class="util">
-      <div class="tool-buttons"><button type="button" id="btnPomodoro">⏱ Pomodoro</button><button type="button" id="btnNotes">✎ Notas</button><button type="button" id="btnRefresh">↻ Actualizar</button></div>
+      <button type="button" id="btnRefresh">↻ Actualizar</button>
       <button type="button" id="btnFullscreen">Pantalla completa</button>
       <button type="button" id="btnSettings" aria-label="Abrir ajustes">⚙ Ajustes</button>
       <label class="brightness">Brillo<input type="range" id="brightness" min="0" max="80" value="0" step="1"></label>
@@ -374,13 +375,6 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
       <span class="hint" id="hint"></span>
     </div>
   </div>
-</div>
-
-<div class="modal-backdrop hidden" id="pomodoroModal" role="dialog" aria-modal="true" aria-label="Pomodoro">
-  <div class="modal"><div class="modal-head"><h2>Pomodoro</h2><button class="modal-close" type="button" data-close-modal="pomodoroModal">×</button></div><div class="pomodoro-time" id="pomodoroTime">25:00</div><div class="pomodoro-state" id="pomodoroState">Listo para concentrarte</div><div class="pomodoro-actions"><button type="button" id="pomodoroStart" class="primary">Iniciar</button><button type="button" id="pomodoroReset">Reiniciar</button></div></div>
-</div>
-<div class="modal-backdrop hidden" id="notesModal" role="dialog" aria-modal="true" aria-label="Notas rápidas">
-  <div class="modal"><div class="modal-head"><h2>Notas rápidas</h2><button class="modal-close" type="button" data-close-modal="notesModal">×</button></div><textarea class="notes-area" id="quickNotes" placeholder="Escribe algo para recordar…"></textarea><div class="settings-desc" style="margin-top:10px">Se guarda automáticamente en esta tablet.</div></div>
 </div>
 
 <div class="modal-backdrop hidden" id="calendarModal" role="dialog" aria-modal="true" aria-label="Calendario">
@@ -525,8 +519,6 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   /* Calendario y ajustes */
   var calendarModal = $('calendarModal');
   var settingsModal = $('settingsModal');
-  var pomodoroModal = $('pomodoroModal');
-  var notesModal = $('notesModal');
   var calendarGrid = $('calendarGrid');
   var calTitle = $('calTitle');
   var calendarCursor = new Date();
@@ -547,18 +539,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   $('calPrev').addEventListener('click', function () { calendarCursor.setMonth(calendarCursor.getMonth() - 1); renderCalendar(); });
   $('calNext').addEventListener('click', function () { calendarCursor.setMonth(calendarCursor.getMonth() + 1); renderCalendar(); });
   $('btnSettings').addEventListener('click', function () { applyTheme(); toggleClass(settingsModal, 'hidden', false); });
-  $('btnPomodoro').addEventListener('click', function () { toggleClass(pomodoroModal, 'hidden', false); });
-  $('btnNotes').addEventListener('click', function () { toggleClass(notesModal, 'hidden', false); $('quickNotes').focus(); });
   $('btnRefresh').addEventListener('click', function () { send({ type: 'refresh' }); showToast('Datos actualizados'); });
-  $('quickNotes').value = storeGet('dd_quick_notes', '');
-  $('quickNotes').addEventListener('input', function () { storeSet('dd_quick_notes', this.value); });
-  var pomodoroSeconds = 25 * 60;
-  var pomodoroRunning = false;
-  var pomodoroTimer = null;
-  function renderPomodoro() { $('pomodoroTime').textContent = pad(Math.floor(pomodoroSeconds / 60)) + ':' + pad(pomodoroSeconds % 60); $('pomodoroStart').textContent = pomodoroRunning ? 'Pausar' : (pomodoroSeconds < 25 * 60 ? 'Continuar' : 'Iniciar'); }
-  $('pomodoroStart').addEventListener('click', function () { pomodoroRunning = !pomodoroRunning; if (pomodoroRunning) { $('pomodoroState').textContent = 'Enfócate en una sola tarea'; pomodoroTimer = setInterval(function () { if (pomodoroSeconds > 0) { pomodoroSeconds--; renderPomodoro(); } else { pomodoroRunning = false; clearInterval(pomodoroTimer); $('pomodoroState').textContent = 'Sesión terminada · toma un descanso'; playChime(); renderPomodoro(); } }, 1000); } else { clearInterval(pomodoroTimer); $('pomodoroState').textContent = 'Pausa'; } renderPomodoro(); });
-  $('pomodoroReset').addEventListener('click', function () { pomodoroRunning = false; clearInterval(pomodoroTimer); pomodoroSeconds = 25 * 60; $('pomodoroState').textContent = 'Listo para concentrarte'; renderPomodoro(); });
-  renderPomodoro();
   var themeButtons = document.querySelectorAll('[data-theme]');
   for (var tbi = 0; tbi < themeButtons.length; tbi++) themeButtons[tbi].addEventListener('click', function () { settings.theme = this.getAttribute('data-theme'); storeSet('dd_theme', settings.theme); applyTheme(); });
   var closeButtons = document.querySelectorAll('[data-close-modal]');
@@ -814,6 +795,7 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
   var btnClear = $('btnClear');
   var btnRestore = $('btnRestore');
   var notifications = [];
+  var notifExpanded = false;
   var knownIds = {};
   var notificationsReady = false;
 
@@ -1001,6 +983,13 @@ body.light{background:#eef1f5;color:#18202a}body.light .card{background:#fff;bor
       node = node.parentNode;
     }
   }, false);
+
+  $('notifCard').addEventListener('click', function (event) {
+    if (event.target.closest && event.target.closest('button')) return;
+    notifExpanded = !notifExpanded;
+    toggleClass(this, 'expanded', notifExpanded);
+    renderNotifications();
+  });
 
   btnClear.addEventListener('click', function () {
     for (var i = 0; i < notifications.length; i++) {
